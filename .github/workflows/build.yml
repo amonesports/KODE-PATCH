@@ -67,4 +67,5 @@ jobs:
           bt=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -n 1)
           "$bt/apksigner" verify --print-certs "out/KODE-PATCH-$VER.apk" | head -n 3
           cp "$DIR/PATCHNOTE.md" out/PATCHNOTE.md
-          python3 - <<'PY
+          NOW=$(date -u +%Y-%m-%dT%H:%M:%S)
+          URL="https://github.c
