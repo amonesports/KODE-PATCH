@@ -33,4 +33,38 @@ jobs:
           z=$(find . -maxdepth 2 -name '*.zip' -not -path './.git/*' | head -n 1)
           if [ -z "$z" ]; then echo "Zip not found"; exit 1; fi
           mkdir -p work && unzip -q -o "$z" -d work
-          d=$(dirname "$(find work -name settings.gradle.kts -not -path '*/build/*' -not -path '*/buildSrc/*' | awk '{print gsub("/","/") " " $0}' | sort -n | head -
+          f=$(find work -name settings.gradle.kts -not -path '*/build/*' -not -path '*/buildSrc/*' | head -n 1)
+          d=$(dirname "$f")
+          echo "DIR=$d" >> "$GITHUB_ENV"
+          echo "VER=$(grep -m1 '^version' "$d/app/gradle.properties" | sed -E 's/.*=[[:space:]]*//')" >> "$GITHUB_ENV"
+          chmod +x "$d/gradlew"
+
+      - name: Restore keystore
+        env:
+          KS_B64: ${{ secrets.KODE_KEYSTORE_B64 }}
+        run: |
+          if [ -z "$KS_B64" ]; then echo "Missing secret KODE_KEYSTORE_B64"; exit 1; fi
+          echo "$KS_B64" | base64 -d > "$DIR/app/keystore.jks"
+
+      - name: Build APK
+        working-directory: ${{ env.DIR }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_ACTOR: ${{ github.actor }}
+          KEYSTORE_PASSWORD: ${{ secrets.KODE_KEYSTORE_PASSWORD }}
+          KEYSTORE_ENTRY_ALIAS: kode
+          KEYSTORE_ENTRY_PASSWORD: ${{ secrets.KODE_KEYSTORE_PASSWORD }}
+          _JAVA_OPTIONS: "-Djava.awt.headless=true"
+        run: ./gradlew --no-daemon :app:assembleRelease --stacktrace
+
+      - name: Prepare release
+        run: |
+          rm -f "$DIR/app/keystore.jks"
+          mkdir -p out
+          apk=$(find "$DIR/app/build/outputs/apk/release" -name '*.apk' | head -n 1)
+          if [ -z "$apk" ]; then echo "No APK found"; exit 1; fi
+          cp "$apk" "out/KODE-PATCH-$VER.apk"
+          bt=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -n 1)
+          "$bt/apksigner" verify --print-certs "out/KODE-PATCH-$VER.apk" | head -n 3
+          cp "$DIR/PATCHNOTE.md" out/PATCHNOTE.md
+          python3 - <<'PY
