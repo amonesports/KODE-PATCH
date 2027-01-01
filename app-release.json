@@ -1,7 +1,7 @@
 {
-  "created_at": "2027-01-01T22:55:57",
-  "description": "🚀 Kode Patch v1.0.5\n\n🐉 Iconiță reparată\n• Dragonul AMONESPORTS stă acum corect, cu fundalul portocaliu vizibil în jur\n• Badge-ul „KODE\" nu mai e tăiat în nicio formă (cerc, squircle, pătrat)\n• Ediție de sărbători: dragon cu căciuliță de Moș Crăciun 🎄\n\n🎨 Logo peste tot\n• Iconiță, ecran de pornire (splash) și logo-ul din capul ecranului — toate cu dragonul\n• Fundaluri: portocaliu (default), deschis sau întunecat — le alegi din setări\n\n🔒 Neatins\n• Setările tale și iconița aleasă rămân exact cum le-ai lăsat",
-  "download_url": "https://github.com/amonesports/KODE-PATCH/releases/download/v1.0.5/KODE-PATCH-1.0.5.apk",
+  "created_at": "2027-01-01T23:54:00",
+  "description": "🚀 Kode Patch v1.0.6\n\n🐉 Ecran de pornire nou\n• Splash-ul (ecranul de pornire) are acum dragonul AMONESPORTS\n• Fără căciuliță pe splash, curat\n\n🎨 Logo peste tot\n• Iconiță, splash și logo-ul din capul aplicației — toate cu dragonul\n• Fundaluri: portocaliu (default), deschis sau întunecat, din setări\n\n🔒 Neatins\n• Setările tale și iconița aleasă rămân exact cum le-ai lăsat",
+  "download_url": "https://github.com/amonesports/KODE-PATCH/releases/download/v1.0.6/KODE-PATCH-1.0.6.apk",
   "signature_download_url": "",
-  "version": "1.0.5"
+  "version": "1.0.6"
 }
