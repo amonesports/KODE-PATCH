@@ -1,3 +1,15 @@
+## Kode Patch 1.0.7
+
+🚀 Kode Patch v1.0.7
+
+🔔 Iconiță notificare nouă
+• Notificările folosesc acum insigna „KODE" (cerc) în loc de vechiul simbol
+
+🔒 Neatins
+• Setările tale și iconița aleasă rămân exact cum le-ai lăsat
+
+---
+
 # 1.0.2 (2026-12-28)
 
 ### Features
